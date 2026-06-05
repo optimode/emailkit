@@ -68,9 +68,10 @@ func (v *Validator) WithDomain(opts ...DomainOptions) *Validator {
 		o = opts[0]
 	}
 	v.checkers = append(v.checkers, check.NewDomainChecker(check.DomainConfig{
-		CheckDisposable: o.CheckDisposable,
-		CheckTypos:      o.CheckTypos,
-		TypoThreshold:   o.TypoThreshold,
+		CheckDisposable:          o.CheckDisposable,
+		CheckTypos:               o.CheckTypos,
+		TypoThreshold:            o.TypoThreshold,
+		AdditionalKnownProviders: o.AdditionalKnownProviders,
 	}))
 	return v
 }

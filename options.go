@@ -27,6 +27,8 @@ type DomainOptions struct {
 	CheckTypos bool
 	// TypoThreshold is the Levenshtein distance threshold for typo detection. Default: 2
 	TypoThreshold int
+	// AdditionalKnownProviders is a list of custom domains that will be merged with the default list.
+	AdditionalKnownProviders []string
 }
 
 func defaultDomainOptions() DomainOptions {

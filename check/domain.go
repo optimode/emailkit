@@ -2,6 +2,7 @@ package check
 
 import (
 	"context"
+	"slices"
 	"strings"
 
 	"github.com/optimode/emailkit/internal/disposable"
@@ -12,9 +13,10 @@ import (
 
 // DomainConfig is the domain checker configuration.
 type DomainConfig struct {
-	CheckDisposable bool
-	CheckTypos      bool
-	TypoThreshold   int
+	CheckDisposable          bool
+	CheckTypos               bool
+	TypoThreshold            int
+	AdditionalKnownProviders []string
 }
 
 // DomainChecker detects disposable domains and typos.
@@ -46,7 +48,7 @@ var defaultKnownProviders = []string{
 func NewDomainChecker(cfg DomainConfig) *DomainChecker {
 	return &DomainChecker{
 		cfg:            cfg,
-		knownProviders: defaultKnownProviders,
+		knownProviders: slices.Concat(defaultKnownProviders, cfg.AdditionalKnownProviders),
 	}
 }
 
